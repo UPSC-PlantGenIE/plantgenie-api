@@ -307,7 +307,7 @@ export const plantgenieApi = createApi({
       method: "POST",
       body: { geneIds },
       }),
-      }),
+    }),
     patchList: build.mutation<
       { listId: string },
       {
