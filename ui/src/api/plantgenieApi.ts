@@ -301,11 +301,11 @@ export const plantgenieApi = createApi({
     getCorrelation: build.query<
       CorrelationResponse,
       { experimentId: string; geneIds: string[] }
-      >({
+    >({
       query: ({ experimentId, geneIds }) => ({
-      url: `v2/experiments/${experimentId}/correlation`,
-      method: "POST",
-      body: { geneIds },
+        url: `v2/experiments/${experimentId}/correlation`,
+        method: "POST",
+        body: { geneIds },
       }),
     }),
     patchList: build.mutation<
@@ -356,6 +356,8 @@ export const {
   useGetGeneArabidopsisHitQuery,
   useGetExperimentsQuery,
   useGetExpressionQuery,
+  useGetExpressionQuery,
+  useGetCorrelationQuery,
   usePatchListMutation,
   useDeleteListMutation,
 } = plantgenieApi;
