@@ -120,30 +120,24 @@ export const handlers = [
     })
   ),
 
-  http.get(
-    "http://localhost:8000/api/v2/lists/:listId",
-    ({ params }) => {
-      return HttpResponse.json({
-        listId: params.listId,
-        name: "My fetched list",
-        description: null,
-        annotationId: "arath-Araport11",
-        taxonName: "Arabidopsis thaliana",
-        createdAt: "2026-04-14 12:00:00",
-        geneCount: 0,
-        memberGeneIds: [],
-      });
-    }
-  ),
+  http.get("http://localhost:8000/api/v2/lists/:listId", ({ params }) => {
+    return HttpResponse.json({
+      listId: params.listId,
+      name: "My fetched list",
+      description: null,
+      annotationId: "arath-Araport11",
+      taxonName: "Arabidopsis thaliana",
+      createdAt: "2026-04-14 12:00:00",
+      geneCount: 0,
+      memberGeneIds: [],
+    });
+  }),
 
   http.post(
     "http://localhost:8000/api/v2/genes/lookup",
     async ({ request }) => {
       const body = (await request.json()) as { geneIds: string[] };
-      const fixtures: Record<
-        string,
-        { name: string; description: string }
-      > = {
+      const fixtures: Record<string, { name: string; description: string }> = {
         AT1G01010: { name: "GENE1", description: "First gene" },
         AT1G01020: { name: "GENE2", description: "Second gene" },
       };
@@ -243,10 +237,7 @@ export const handlers = [
       const geneId = params.geneId as string;
       const fixture = fixtures[geneId];
       if (!fixture) {
-        return HttpResponse.json(
-          { detail: "Gene not found" },
-          { status: 404 }
-        );
+        return HttpResponse.json({ detail: "Gene not found" }, { status: 404 });
       }
       return HttpResponse.json({ geneId, ...fixture });
     }
@@ -287,6 +278,24 @@ export const handlers = [
         geneIds,
         values: geneIds.map((id) => fixtures[id]),
         missingGeneIds: body.geneIds.filter((id) => !fixtures[id]),
+      });
+    }
+  ),
+
+  http.post(
+    "http://localhost:8000/api/v2/experiments/:experimentId/correlation",
+    async ({ params, request }) => {
+      const body = (await request.json()) as { geneIds: string[] };
+      const withData = ["PA_chr01_G000102", "PA_chr01_G000106"];
+      const geneIds = body.geneIds.filter((id) => withData.includes(id));
+      return HttpResponse.json({
+        experimentId: params.experimentId,
+        geneIds,
+        missingGeneIds: body.geneIds.filter((id) => !withData.includes(id)),
+        correlationValues:
+          geneIds.length === 2
+            ? [{ genePair: [geneIds[0], geneIds[1]], correlation: 0.92 }]
+            : [],
       });
     }
   ),
