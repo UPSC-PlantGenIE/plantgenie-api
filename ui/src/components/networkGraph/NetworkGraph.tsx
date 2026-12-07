@@ -61,7 +61,7 @@ export default function NetworkGraph({
       .append("circle")
       .attr("data-node", (node) => node.geneId)
       .attr("r", NODE_RADIUS)
-      .attr("fill", "#097e35")
+      .attr("fill", "#1522ce")
       .append("title")
       .text((node) => node.geneId);
   }, [geneIds, correlationValues]);
