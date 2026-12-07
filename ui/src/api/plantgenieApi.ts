@@ -356,7 +356,6 @@ export const {
   useGetGeneArabidopsisHitQuery,
   useGetExperimentsQuery,
   useGetExpressionQuery,
-  useGetExpressionQuery,
   useGetCorrelationQuery,
   usePatchListMutation,
   useDeleteListMutation,
