@@ -144,6 +144,18 @@ export interface ExpressionResponse {
   missingGeneIds: string[];
 }
 
+export interface CorrelationValue {
+genePair: [string, string];
+correlation: number;
+}
+
+export interface CorrelationResponse {
+experimentId: string;
+geneIds: string[];
+missingGeneIds: string[];
+correlationValues: CorrelationValue[];
+}
+
 export interface ArabidopsisHit {
   geneId: string;
   name: string | null;
@@ -286,6 +298,16 @@ export const plantgenieApi = createApi({
         body: { geneIds },
       }),
     }),
+    getCorrelation: build.query<
+      CorrelationResponse,
+      { experimentId: string; geneIds: string[] }
+    >({
+      query: ({ experimentId, geneIds }) => ({
+        url: `v2/experiments/${experimentId}/correlation`,
+        method: "POST",
+        body: { geneIds },
+      }),
+    }),
     patchList: build.mutation<
       { listId: string },
       {
@@ -334,6 +356,7 @@ export const {
   useGetGeneArabidopsisHitQuery,
   useGetExperimentsQuery,
   useGetExpressionQuery,
+  useGetCorrelationQuery,
   usePatchListMutation,
   useDeleteListMutation,
 } = plantgenieApi;
