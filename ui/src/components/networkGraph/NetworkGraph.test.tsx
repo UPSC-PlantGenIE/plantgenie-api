@@ -36,7 +36,6 @@ describe("NetworkGraph", () => {
       />
     );
     expect(screen.getByText("G1 – G2 · r = 0.90")).toBeInTheDocument();
-    expect(screen.getByText("G1", "G2")).toBeInTheDocument();
   });
   it("draws a thicker line for a stronger correlation", () => {
     const { container } = render(

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
-import { select, scaleLinear } from "d3";
+import { select } from "d3-selection";
+import { scaleLinear } from "d3-scale";
 import type { CorrelationValue } from "../../api/plantgenieApi";
 import { layoutFor } from "./layoutFor";
 

@@ -1,6 +1,6 @@
 import type { CorrelationValue } from "../../api/plantgenieApi";
+import { extent } from "d3-array";
 import {
-  extent,
   forceLink,
   forceManyBody,
   forceSimulation,
@@ -8,7 +8,7 @@ import {
   forceY,
   type SimulationLinkDatum,
   type SimulationNodeDatum,
-} from "d3";
+} from "d3-force";
 
 interface SimulationNode extends SimulationNodeDatum {
   geneId: string;
