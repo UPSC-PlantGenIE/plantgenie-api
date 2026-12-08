@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { CorrelationValue } from "../../api/plantgenieApi";
+import { buttonClassName } from "../shared/buttonClassName";
 import { createGraphView, type GraphView } from "./graphView";
 import { layoutFor } from "./layoutFor";
 
@@ -26,7 +27,38 @@ export default function NetworkGraph({
   }, [geneIds, correlationValues]);
   return (
     <div>
-      <div className="mb-3 flex gap-2"/>
+      <div className="mb-3 flex gap-2">
+        <button
+          type="button"
+          onClick={() => viewReference.current?.resetPosition()}
+          className={buttonClassName("secondary", "small")}
+        >
+          Reset position
+        </button>
+        <button
+          type="button"
+          onClick={() => viewReference.current?.zoomIn()}
+          aria-label="Zoom in"
+          className={buttonClassName("secondary", "small")}
+        >
+          +
+        </button>
+        <button
+          type="button"
+          onClick={() => viewReference.current?.zoomOut()}
+          aria-label="Zoom out"
+          className={buttonClassName("secondary", "small")}
+        >
+          -
+        </button>
+        <button
+          type="button"
+          onClick={() => viewReference.current?.resetZoom()}
+          className={buttonClassName("secondary", "small")}
+        >
+          Reset zoom 
+        </button>
+      </div>
       <svg
         ref={svgReference}
         role="img"
