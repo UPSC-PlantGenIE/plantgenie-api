@@ -145,15 +145,15 @@ export interface ExpressionResponse {
 }
 
 export interface CorrelationValue {
-genePair: [string, string];
-correlation: number;
+  genePair: [string, string];
+  correlation: number;
 }
 
 export interface CorrelationResponse {
-experimentId: string;
-geneIds: string[];
-missingGeneIds: string[];
-correlationValues: CorrelationValue[];
+  experimentId: string;
+  geneIds: string[];
+  missingGeneIds: string[];
+  correlationValues: CorrelationValue[];
 }
 
 export interface ArabidopsisHit {
@@ -232,12 +232,8 @@ export const plantgenieApi = createApi({
         body,
       }),
     }),
-    getGene: build.query<
-      GeneDetail,
-      { annotationId: string; geneId: string }
-    >({
-      query: ({ annotationId, geneId }) =>
-        `v2/genes/${annotationId}/${geneId}`,
+    getGene: build.query<GeneDetail, { annotationId: string; geneId: string }>({
+      query: ({ annotationId, geneId }) => `v2/genes/${annotationId}/${geneId}`,
     }),
     getGeneGoTerms: build.query<
       GoTerm[],
@@ -283,10 +279,8 @@ export const plantgenieApi = createApi({
         `v2/genes/${annotationId}/${geneId}/arabidopsis-hit`,
     }),
     getExperiments: build.query<Experiment[], string>({
-      query: (annotationId) =>
-        `v2/annotations/${annotationId}/experiments`,
-      transformResponse: (r: { experiments: Experiment[] }) =>
-        r.experiments,
+      query: (annotationId) => `v2/annotations/${annotationId}/experiments`,
+      transformResponse: (r: { experiments: Experiment[] }) => r.experiments,
     }),
     getExpression: build.query<
       ExpressionResponse,

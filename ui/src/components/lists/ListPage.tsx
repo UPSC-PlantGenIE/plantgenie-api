@@ -154,17 +154,26 @@ export default function ListPage() {
                 >
                   + Add by ID
                 </Link>
+
                 <Link
                   href="#"
                   className={buttonClassName("secondary", "small")}
                 >
                   🔍 Search genes
                 </Link>
+
                 <Link
                   href={`/lists/${listId}/heatmap`}
                   className={buttonClassName("secondary", "small")}
                 >
                   ▦ Heatmap
+                </Link>
+
+                <Link
+                  href={`/lists/${listId}/network`}
+                  className={buttonClassName("secondary", "small")}
+                >
+                  ◉ Network graph
                 </Link>
               </>
             )}
@@ -227,39 +236,36 @@ export default function ListPage() {
           </div>
         </section>
       ) : (
-      <section className="mt-6 flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-border bg-card/50 px-6 py-16 text-center">
-        <div className="flex size-20 items-center justify-center rounded-full bg-primary-tint">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 -960 960 960"
-            fill="currentColor"
-            className="size-8 text-primary"
-          >
-            <path d="M680-40v-120H560v-80h120v-120h80v120h120v80H760v120h-80ZM200-200v-560 560Zm0 80q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v353q-18-11-38-18t-42-11v-324H200v560h280q0 21 3 41t10 39H200Zm148.5-171.5Q360-303 360-320t-11.5-28.5Q337-360 320-360t-28.5 11.5Q280-337 280-320t11.5 28.5Q303-280 320-280t28.5-11.5Zm0-160Q360-463 360-480t-11.5-28.5Q337-520 320-520t-28.5 11.5Q280-497 280-480t11.5 28.5Q303-440 320-440t28.5-11.5Zm0-160Q360-623 360-640t-11.5-28.5Q337-680 320-680t-28.5 11.5Q280-657 280-640t11.5 28.5Q303-600 320-600t28.5-11.5ZM440-440h240v-80H440v80Zm0-160h240v-80H440v80Zm0 320h54q8-23 20-43t28-37H440v80Z" />
-          </svg>
-        </div>
-        <h2 className="text-base font-semibold text-heading">
-          This list has no genes yet
-        </h2>
-        <p className="max-w-md text-sm text-muted">
-          Add genes by pasting IDs, or use keyword search to find genes by
-          function or annotation.
-        </p>
-        <div className="mt-3 flex flex-wrap justify-center gap-3">
-          <Link
-            href={`/lists/${listId}/genes/add-by-id`}
-            className={buttonClassName()}
-          >
-            + Add by ID
-          </Link>
-          <Link
-            href="#"
-            className={buttonClassName("secondary")}
-          >
-            🔍 Search genes
-          </Link>
-        </div>
-      </section>
+        <section className="mt-6 flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-border bg-card/50 px-6 py-16 text-center">
+          <div className="flex size-20 items-center justify-center rounded-full bg-primary-tint">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 -960 960 960"
+              fill="currentColor"
+              className="size-8 text-primary"
+            >
+              <path d="M680-40v-120H560v-80h120v-120h80v120h120v80H760v120h-80ZM200-200v-560 560Zm0 80q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v353q-18-11-38-18t-42-11v-324H200v560h280q0 21 3 41t10 39H200Zm148.5-171.5Q360-303 360-320t-11.5-28.5Q337-360 320-360t-28.5 11.5Q280-337 280-320t11.5 28.5Q303-280 320-280t28.5-11.5Zm0-160Q360-463 360-480t-11.5-28.5Q337-520 320-520t-28.5 11.5Q280-497 280-480t11.5 28.5Q303-440 320-440t28.5-11.5Zm0-160Q360-623 360-640t-11.5-28.5Q337-680 320-680t-28.5 11.5Q280-657 280-640t11.5 28.5Q303-600 320-600t28.5-11.5ZM440-440h240v-80H440v80Zm0-160h240v-80H440v80Zm0 320h54q8-23 20-43t28-37H440v80Z" />
+            </svg>
+          </div>
+          <h2 className="text-base font-semibold text-heading">
+            This list has no genes yet
+          </h2>
+          <p className="max-w-md text-sm text-muted">
+            Add genes by pasting IDs, or use keyword search to find genes by
+            function or annotation.
+          </p>
+          <div className="mt-3 flex flex-wrap justify-center gap-3">
+            <Link
+              href={`/lists/${listId}/genes/add-by-id`}
+              className={buttonClassName()}
+            >
+              + Add by ID
+            </Link>
+            <Link href="#" className={buttonClassName("secondary")}>
+              🔍 Search genes
+            </Link>
+          </div>
+        </section>
       )}
     </div>
   );
