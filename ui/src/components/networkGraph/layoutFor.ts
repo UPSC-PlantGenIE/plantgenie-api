@@ -25,7 +25,7 @@ const GRAVITY_STRENGTH = 0.08;
 const TICK_COUNT = 300; //nodes appear at once
 const FRAME_PADDING = 60;
 
-interface Layout {
+export interface Layout {
   nodes: PositionedNode[];
   edges: PositionedEdge[];
   bounds: Bounds;
