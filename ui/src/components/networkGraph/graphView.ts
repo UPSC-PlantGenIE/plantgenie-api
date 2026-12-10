@@ -7,8 +7,8 @@ import type { Layout } from "./layoutFor";
 const NODE_RADIUS = 7;
 const MINIMUM_EDGE_WIDTH = 0.5;
 const MAXIMUM_EDGE_WIDTH = 4;
-const MINIMUM_ZOOM = 0.25;
-const MAXIMUM_ZOOM = 8;
+export const MINIMUM_ZOOM = 0.25;
+export const MAXIMUM_ZOOM = 8;
 const ZOOM_STEP = 1.4;
 
 const adaptiveEdgeWidth = scaleLinear()
@@ -19,12 +19,16 @@ export interface GraphView {
   draw: (layout: Layout) => void;
   zoomIn: () => void;
   zoomOut: () => void;
+  zoomTo: (scale: number) => void;
   resetZoom: () => void;
   resetPosition: () => void;
   destroy: () => void;
 }
 
-export function createGraphView(svgElement: SVGSVGElement): GraphView {
+export function createGraphView(
+  svgElement: SVGSVGElement,
+  onZoom: (scale: number) => void
+): GraphView {
   const svg = select(svgElement);
   const scene = svg.append("g");
   let frame = { x: 0, y: 0, width: 0, height: 0 }; //empty frame prop
@@ -36,6 +40,7 @@ export function createGraphView(svgElement: SVGSVGElement): GraphView {
     .scaleExtent([MINIMUM_ZOOM, MAXIMUM_ZOOM])
     .on("zoom", (event: D3ZoomEvent<SVGSVGElement, unknown>) => {
       scene.attr("transform", event.transform.toString());
+      onZoom(event.transform.k);
     });
   svg.call(zoomBehavior);
   return {
@@ -80,6 +85,7 @@ export function createGraphView(svgElement: SVGSVGElement): GraphView {
     },
     zoomIn: () => svg.call(zoomBehavior.scaleBy, ZOOM_STEP),
     zoomOut: () => svg.call(zoomBehavior.scaleBy, 1 / ZOOM_STEP),
+    zoomTo: (scale) => svg.call(zoomBehavior.scaleTo, scale),
     resetZoom: () => svg.call(zoomBehavior.scaleTo, 1),
     resetPosition: () =>
       svg.call(
