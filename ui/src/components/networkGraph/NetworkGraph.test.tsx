@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import NetworkGraph from "./NetworkGraph";
 
@@ -105,6 +105,22 @@ describe("NetworkGraph", () => {
       expect(sceneOf(container).getAttribute("transform")).toContain(
         "scale(1)"
       );
+    });
+    it("zooms with the slider", () => {
+      const { container } = renderGraph();
+      fireEvent.change(screen.getByLabelText("Zoom level"), {
+        target: { value: "1" },
+      });
+      expect(sceneOf(container).getAttribute("transform")).toContain(
+        "scale(2)"
+      );
+    });
+    it("moves the slider when the plus button is used", async () => {
+      renderGraph();
+      await userEvent.click(screen.getByRole("button", { name: "Zoom in" }));
+      expect(
+        Number(screen.getByLabelText("Zoom level").getAttribute("value"))
+      ).toBeCloseTo(0.5, 1);
     });
   });
 });
