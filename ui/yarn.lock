@@ -1150,6 +1150,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/d3-drag@npm:^3.0.7":
+  version: 3.0.7
+  resolution: "@types/d3-drag@npm:3.0.7"
+  dependencies:
+    "@types/d3-selection": "npm:*"
+  checksum: 10c0/65e29fa32a87c72d26c44b5e2df3bf15af21cd128386bcc05bcacca255927c0397d0cd7e6062aed5f0abd623490544a9d061c195f5ed9f018fe0b698d99c079d
+  languageName: node
+  linkType: hard
+
 "@types/d3-force@npm:^3.0.10":
   version: 3.0.10
   resolution: "@types/d3-force@npm:3.0.10"
@@ -1745,7 +1754,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"d3-drag@npm:2 - 3":
+"d3-drag@npm:2 - 3, d3-drag@npm:^3.0.1":
   version: 3.0.1
   resolution: "d3-drag@npm:3.0.1"
   dependencies:
@@ -3636,6 +3645,7 @@ __metadata:
     "@testing-library/react": "npm:^16.3.2"
     "@testing-library/user-event": "npm:^14.6.1"
     "@types/d3-array": "npm:^3.2.2"
+    "@types/d3-drag": "npm:^3.0.7"
     "@types/d3-force": "npm:^3.0.10"
     "@types/d3-scale": "npm:^4.0.9"
     "@types/d3-selection": "npm:^3.0.14"
@@ -3645,6 +3655,7 @@ __metadata:
     "@types/react-dom": "npm:^19.2.3"
     "@vitejs/plugin-react": "npm:^6.0.1"
     d3-array: "npm:^3.2.5"
+    d3-drag: "npm:^3.0.1"
     d3-force: "npm:^3.0.1"
     d3-scale: "npm:^4.0.3"
     d3-selection: "npm:^3.0.1"

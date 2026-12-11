@@ -1,5 +1,11 @@
 import { describe, it, expect } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import {
+  render,
+  screen,
+  fireEvent,
+  createEvent,
+  waitFor,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import NetworkGraph from "./NetworkGraph";
 
@@ -121,6 +127,35 @@ describe("NetworkGraph", () => {
       expect(
         Number(screen.getByLabelText("Zoom level").getAttribute("value"))
       ).toBeCloseTo(0.5, 1);
+    });
+  });
+  describe("drag", () => {
+    const mouseEventOn = (
+      target: Element | Window,
+      type: "mouseDown" | "mouseMove" | "mouseUp",
+      clientX: number,
+      clientY: number
+    ) => {
+      const event = createEvent[type](target, { clientX, clientY });
+      Object.defineProperty(event, "view", { value: window });
+      fireEvent(target, event);
+    };
+
+    it("keeps a gene where it was dropped", async () => {
+      const { container } = render(
+        <NetworkGraph
+          geneIds={["G1", "G2"]}
+          correlationValues={[{ genePair: ["G1", "G2"], correlation: 0.9 }]}
+        />
+      );
+      const circle = container.querySelector('[data-node="G1"]') as Element;
+      const before = Number(circle.getAttribute("cx"));
+      mouseEventOn(circle, "mouseDown", 0, 0);
+      mouseEventOn(window, "mouseMove", 400, 300);
+      mouseEventOn(window, "mouseUp", 400, 300);
+      await waitFor(() => {
+        expect(Number(circle.getAttribute("cx"))).toBeGreaterThan(before + 300);
+      });
     });
   });
 });
