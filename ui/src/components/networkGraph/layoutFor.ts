@@ -6,45 +6,31 @@ import {
   forceSimulation,
   forceX,
   forceY,
+  type Simulation,
   type SimulationLinkDatum,
   type SimulationNodeDatum,
 } from "d3-force";
-
-interface SimulationNode extends SimulationNodeDatum {
-  geneId: string;
-}
-
-interface SimulationLink extends SimulationLinkDatum<SimulationNode> {
-  correlation: number;
-}
 
 const FRAME_SIZE = 600;
 const LINE_LENGTH = 80;
 const CHARGE_STRENGTH = -200;
 const GRAVITY_STRENGTH = 0.08;
-const TICK_COUNT = 300; //nodes appear at once
+const TICK_COUNT = 300; //nodes to appear at once, but for bigger graph=slower
 const FRAME_PADDING = 60;
 
-interface Layout {
-  nodes: PositionedNode[];
-  edges: PositionedEdge[];
+export interface Layout {
+  nodes: SimulationNode[];
+  edges: SimulationLink[];
+  simulation: Simulation<SimulationNode, SimulationLink>;
   bounds: Bounds;
 }
 
-interface PositionedNode {
+export interface SimulationNode extends SimulationNodeDatum {
   geneId: string;
-  x: number;
-  y: number;
 }
 
-interface PositionedEdge {
-  partnerA: string;
-  partnerB: string;
+export interface SimulationLink extends SimulationLinkDatum<SimulationNode> {
   correlation: number;
-  x1: number;
-  y1: number;
-  x2: number;
-  y2: number;
 }
 
 interface Bounds {
@@ -65,7 +51,7 @@ export function layoutFor(
     target: connection.genePair[1],
     correlation: connection.correlation,
   }));
-  forceSimulation(nodes)
+  const simulation = forceSimulation(nodes)
     .force(
       "link",
       forceLink<SimulationNode, SimulationLink>(edges)
@@ -77,39 +63,23 @@ export function layoutFor(
     .force("y", forceY(middle).strength(GRAVITY_STRENGTH))
     .stop()
     .tick(TICK_COUNT);
-  const positionedNodes = nodes.map((node) => ({
-    geneId: node.geneId,
-    x: node.x ?? middle,
-    y: node.y ?? middle,
-  }));
   const [leftmost = middle, rightmost = middle] = extent(
-    positionedNodes,
+    nodes,
     (node) => node.x
   );
   const [topmost = middle, bottommost = middle] = extent(
-    positionedNodes,
+    nodes,
     (node) => node.y
   );
   return {
-    nodes: positionedNodes,
+    nodes,
+    edges,
+    simulation,
     bounds: {
       x: leftmost - FRAME_PADDING,
       y: topmost - FRAME_PADDING,
       width: rightmost - leftmost + 2 * FRAME_PADDING,
       height: bottommost - topmost + 2 * FRAME_PADDING,
     },
-    edges: edges.map((link) => {
-      const source = link.source as SimulationNode;
-      const target = link.target as SimulationNode;
-      return {
-        partnerA: source.geneId,
-        partnerB: target.geneId,
-        correlation: link.correlation,
-        x1: source.x ?? middle,
-        y1: source.y ?? middle,
-        x2: target.x ?? middle,
-        y2: target.y ?? middle,
-      };
-    }),
   };
 }

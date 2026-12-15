@@ -8,7 +8,7 @@ const pair = (first: string, second: string): CorrelationValue => ({
 });
 
 describe("layoutFor", () => {
-  it("gives every gene an ordered position", () => {
+  it("gives every gene a default position", () => {
     const { nodes } = layoutFor(["G1", "G2", "G3"], []);
     expect(nodes.map((node) => node.geneId)).toEqual(["G1", "G2", "G3"]);
   });
@@ -20,12 +20,10 @@ describe("layoutFor", () => {
     }
   });
   it("ends every line on the dots of the two genes it joins", () => {
-    const { nodes, edges } = layoutFor(["G1", "G2"], [pair("G1", "G2")]);
+    const { edges } = layoutFor(["G1", "G2"], [pair("G1", "G2")]);
     expect(edges).toHaveLength(1);
-    expect(edges[0].x1).toBe(nodes[0].x);
-    expect(edges[0].y1).toBe(nodes[0].y);
-    expect(edges[0].x2).toBe(nodes[1].x);
-    expect(edges[0].y2).toBe(nodes[1].y);
+    expect(edges[0].source).toMatchObject({ geneId: "G1" });
+    expect(edges[0].target).toMatchObject({ geneId: "G2" });
   });
   it("reports a frame that holds every gene", () => {
     const geneIds = Array.from({ length: 100 }, (_, index) => `G${index}`);
@@ -46,7 +44,8 @@ describe("layoutFor", () => {
   it("gives the same picture for the same data", () => {
     const first = layoutFor(["G1", "G2", "G3"], [pair("G1", "G2")]);
     const second = layoutFor(["G1", "G2", "G3"], [pair("G1", "G2")]);
-    expect(second).toEqual(first);
+    expect(second.nodes).toEqual(first.nodes);
+    expect(second.bounds).toEqual(first.bounds);
   });
   it("keeps genes without a line near the middle", () => {
     const mockIds = ["A", "B", "C", "D", "E", "F", "G", "H"];
@@ -55,8 +54,7 @@ describe("layoutFor", () => {
       (node) => node.geneId !== "A" && node.geneId !== "B"
     );
     for (const node of lonelyNodes) {
-      const distance = Math.hypot(node.x - 300, node.y - 300);
-      console.log(distance);
+      const distance = Math.hypot((node.x ?? 0) - 300, (node.y ?? 0) - 300);
       expect(distance).toBeLessThan(200);
     }
   });
