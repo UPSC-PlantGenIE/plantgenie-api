@@ -7,6 +7,7 @@ import AddByIdPage from "./components/lists/AddByIdPage";
 import ListPage from "./components/lists/ListPage";
 import MyListsPage from "./components/lists/MyListsPage";
 import HeatmapPage from "./components/heatmap/HeatmapPage";
+import NetworkPage from "./components/networkGraph/NetworkPage";
 import BlastPage from "./components/blast/BlastPage";
 import BlastResultsPage from "./components/blast/BlastResultsPage";
 import NewListPage from "./components/lists/NewListPage";
@@ -48,10 +49,8 @@ const App = () => {
               path="/lists/:listId/genes/add-by-id"
               component={AddByIdPage}
             />
-            <Route
-              path="/lists/:listId/heatmap"
-              component={HeatmapPage}
-            />
+            <Route path="/lists/:listId/heatmap" component={HeatmapPage} />
+            <Route path="/lists/:listId/network" component={NetworkPage} />
             <Route path="/lists/:listId" component={ListPage} />
             <Route path="/genes/:annotationId/:geneId" component={GenePage} />
           </Switch>
